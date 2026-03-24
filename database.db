@@ -1,0 +1,18 @@
+CREATE TABLE voters (
+    id SERIAL PRIMARY KEY,
+    fullname VARCHAR(100),
+    age INT,
+    gender VARCHAR(10),
+    voterid VARCHAR(50) UNIQUE,
+    email VARCHAR(100) UNIQUE,
+    mobile VARCHAR(10),
+    address TEXT,
+    password TEXT
+);
+
+CREATE TABLE votes (
+    id SERIAL PRIMARY KEY,
+    voter_id INT REFERENCES voters(id),
+    candidate VARCHAR(50),
+    UNIQUE(voter_id)
+);

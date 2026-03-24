@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cast Your Vote</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .candidate {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff5e62;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e14b4f;
+        }
+
+        .logout {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .logout a {
+            text-decoration: none;
+            color: red;
+            font-size: 14px;
+        }
+
+        .logout a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logout">
+        <a href="/">Logout</a>
+    </div>
+
+    <h2>Cast Your Vote</h2>
+
+   <form action="/vote" method="POST">
+
+        <div class="candidate">
+            <input type="radio" name="candidate" value="Candidate A" required>
+            Candidate A
+        </div>
+
+        <div class="candidate">
+            <input type="radio" name="candidate" value="Candidate B">
+            Candidate B
+        </div>
+
+        <div class="candidate">
+            <input type="radio" name="candidate" value="Candidate C">
+            Candidate C
+        </div>
+
+        <div class="candidate">
+            <input type="radio" name="candidate" value="NOTA">
+            NOTA (None of the Above)
+        </div>
+
+        <button type="submit">Submit Vote</button>
+    </form>
+
+    <div class="footer">
+        © 2026 Online Voting System
+    </div>
+
+</div>
+
+</body>
+</html>

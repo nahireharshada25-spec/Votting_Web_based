@@ -1,0 +1,109 @@
+Technologies Used
+Frontend: HTML, CSS
+Backend: Python (Flask)
+Database: PostgreSQL
+Libraries:
+Flask
+psycopg2
+hashlib
+
+
+
+📁 Project Structure
+voting-system/
+│
+├── app.py
+├── templates/
+│   ├── index.html
+│   ├── register.html
+│   ├── vote.html
+│   └── result.html
+
+
+
+
+Setup Instructions
+1️⃣ Install Python
+
+Download and install Python from:
+https://www.python.org/
+
+Check installation:
+
+python --version
+
+
+
+
+Install Required Libraries
+
+Run:
+
+pip install flask psycopg2
+
+
+
+
+3️⃣ Install PostgreSQL
+
+Download from:
+https://www.postgresql.org/download/
+
+During installation:
+
+Username: postgres
+Password: (remember it)
+
+
+
+4️⃣ Create Database
+
+Open PostgreSQL (pgAdmin or psql) and run:
+
+CREATE DATABASE voting_system;
+
+
+5️⃣ Create Tables
+🔹 voters table
+CREATE TABLE voters (
+    id SERIAL PRIMARY KEY,
+    fullname VARCHAR(100),
+    age INT,
+    gender VARCHAR(10),
+    voterid VARCHAR(50) UNIQUE,
+    email VARCHAR(100) UNIQUE,
+    mobile VARCHAR(15),
+    address TEXT,
+    password TEXT
+);
+
+🔹 votes table
+CREATE TABLE votes (
+    id SERIAL PRIMARY KEY,
+    voter_id INT UNIQUE,
+    candidate VARCHAR(50)
+);
+
+6️⃣ Configure Database in app.py
+
+Edit this part:
+
+conn = psycopg2.connect(
+    host="localhost",
+    database="voting_system",
+    user="postgres",
+    password="root"
+)
+
+7️⃣ Run the Application
+
+In terminal:
+
+python app.py
+
+
+8️⃣ Open in Browser
+
+Go to:
+
+http://127.0.0.1:5000/

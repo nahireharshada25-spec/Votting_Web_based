@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Voting Results</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 450px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .result {
+            margin: 15px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        .bar {
+            height: 20px;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            text-align: right;
+            padding-right: 5px;
+            color: white;
+            line-height: 20px;
+        }
+
+        .a { background: #4caf50; }
+        .b { background: #2196f3; }
+        .c { background: #ff9800; }
+        .nota { background: #f44336; }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back a {
+            text-decoration: none;
+            color: #185a9d;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Voting Results</h2>
+
+    <div class="result">
+        <div class="label">Candidate A - {{ results.get('Candidate A', 0) }}</div>
+        <div class="bar">
+            <div class="fill a" style="width: {{ results.get('Candidate A', 0)*10 }}%;">
+                {{ results.get('Candidate A', 0) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="result">
+        <div class="label">Candidate B - {{ results.get('Candidate B', 0) }}</div>
+        <div class="bar">
+            <div class="fill b" style="width: {{ results.get('Candidate B', 0)*10 }}%;">
+                {{ results.get('Candidate B', 0) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="result">
+        <div class="label">Candidate C - {{ results.get('Candidate C', 0) }}</div>
+        <div class="bar">
+            <div class="fill c" style="width: {{ results.get('Candidate C', 0)*10 }}%;">
+                {{ results.get('Candidate C', 0) }}
+            </div>
+        </div>
+    </div>
+
+    <div class="result">
+        <div class="label">NOTA - {{ results.get('NOTA', 0) }}</div>
+        <div class="bar">
+            <div class="fill nota" style="width: {{ results.get('NOTA', 0)*10 }}%;">
+                {{ results.get('NOTA', 0) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ Added Back to Login -->
+    <div class="back">
+        <a href="/">Back to Login</a>
+    </div>
+
+    <div class="footer">
+        © 2026 Online Voting System
+    </div>
+</div>
+
+</body>
+</html>
